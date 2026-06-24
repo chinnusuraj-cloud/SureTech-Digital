@@ -4,7 +4,7 @@ import {
   TrendingUp, Target, FileText, Rocket, Mail, Sparkles, 
   Globe, Layout, BarChart, Users, Award, ShieldCheck, 
   Clock, ArrowRight, ChevronLeft, ChevronRight, MessageSquare, 
-  CheckCircle, Play, Sparkle
+  CheckCircle, Play, Sparkle, Star, Quote
 } from 'lucide-react';
 import { servicesData, portfolioItems, testimonials, clientLogos } from '../data';
 import DashboardIllustration from './DashboardIllustration';
@@ -13,9 +13,46 @@ interface HomeViewProps {
   onNavigate: (hash: string) => void;
 }
 
+const cardVariants = {
+  initial: { 
+    y: 0, 
+    borderColor: "rgba(226, 232, 240, 0.7)", 
+    boxShadow: "0 1px 2px 0 rgba(0, 0, 0, 0.05)" 
+  },
+  hover: { 
+    y: -8, 
+    borderColor: "#3b82f6", 
+    boxShadow: "0 20px 25px -5px rgba(59, 130, 246, 0.12), 0 10px 10px -5px rgba(59, 130, 246, 0.04)",
+    transition: { type: "spring", stiffness: 350, damping: 22 }
+  }
+};
+
+const iconContainerVariants = {
+  initial: { 
+    scale: 1,
+    backgroundColor: "#eff6ff", 
+    rotate: 0
+  },
+  hover: { 
+    scale: 1.1,
+    backgroundColor: "rgba(59, 130, 246, 0.12)", 
+    rotate: 6,
+    transition: { type: "spring", stiffness: 300, damping: 15 }
+  }
+};
+
+const arrowVariants = {
+  initial: { x: 0 },
+  hover: { 
+    x: 6,
+    transition: { type: "spring", stiffness: 300, damping: 15 }
+  }
+};
+
 export default function HomeView({ onNavigate }: HomeViewProps) {
   // Testimonial Slider State
   const [activeTestimonial, setActiveTestimonial] = useState(0);
+  const [direction, setDirection] = useState(0); // -1 for left, 1 for right
   
   // Custom Stats Counter State
   const [stats, setStats] = useState({ clients: 0, campaigns: 0, reach: 0 });
@@ -30,9 +67,9 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
     const timer = setInterval(() => {
       step++;
       setStats({
-        clients: Math.min(100, Math.floor((100 / steps) * step)),
-        campaigns: Math.min(500, Math.floor((500 / steps) * step)),
-        reach: Math.min(100, Math.floor((100 / steps) * step)) // Representing '1.0M+'
+        clients: Math.min(124, Math.floor((124 / steps) * step)),
+        campaigns: Math.min(480, Math.floor((480 / steps) * step)),
+        reach: Math.min(98, Math.floor((98 / steps) * step))
       });
 
       if (step >= steps) {
@@ -44,10 +81,12 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
   }, []);
 
   const handleNextTestimonial = () => {
+    setDirection(1);
     setActiveTestimonial(prev => (prev + 1) % testimonials.length);
   };
 
   const handlePrevTestimonial = () => {
+    setDirection(-1);
     setActiveTestimonial(prev => (prev - 1 + testimonials.length) % testimonials.length);
   };
 
@@ -82,84 +121,199 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             
             {/* Left Column Text content */}
             <div className="lg:col-span-7 text-left space-y-6">
-              <div className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-800 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-100">
+              <motion.div 
+                initial={{ opacity: 0, y: -12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" }}
+                className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-800 text-xs font-semibold px-3 py-1.5 rounded-full border border-blue-100"
+              >
                 <Sparkle className="w-3.5 h-3.5 fill-blue-800 animate-spin" />
                 <span>Premier Growth Partner in Visakhapatnam</span>
-              </div>
+              </motion.div>
               
-              <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-tight">
+              <motion.h1 
+                initial={{ opacity: 0, y: 35 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+                className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-tight"
+              >
                 Grow Your Business With <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-500 to-blue-700">
                   Smart Digital Marketing
                 </span> <br />
                 Solutions
-              </h1>
+              </motion.h1>
               
-              <p className="font-sans text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
+              <motion.p 
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.25, ease: "easeOut" }}
+                className="font-sans text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed"
+              >
                 We help businesses scale faster with performance-driven marketing, modern web solutions, and proven digital growth strategies.
-              </p>
+              </motion.p>
               
-              <div className="flex flex-wrap gap-4 pt-2">
-                <a 
+              <motion.div 
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.45, ease: "easeOut" }}
+                className="flex flex-wrap gap-4 pt-2"
+              >
+                <motion.a 
                   href="#get-quote"
                   onClick={() => onNavigate('#get-quote')}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-600/35 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 group cursor-pointer"
+                  whileHover={{ scale: 1.03, y: -2, boxShadow: "0 12px 24px -10px rgba(249, 115, 22, 0.5)" }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-orange-500/25 hover:shadow-orange-600/35 transition-all duration-300 flex items-center gap-2 group cursor-pointer"
                 >
                   Get Started
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-                <a 
+                </motion.a>
+                <motion.a 
                   href="#contact"
                   onClick={() => onNavigate('#contact')}
-                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold px-7 py-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
+                  whileHover={{ scale: 1.03, y: -2, backgroundColor: "#f8fafc" }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold px-7 py-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-all duration-300 flex items-center gap-2 cursor-pointer"
                 >
                   Free Consultation
-                </a>
-              </div>
+                </motion.a>
+              </motion.div>
 
               {/* Highlights badge block */}
-              <div className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-md">
+              <motion.div 
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1, delay: 0.65 }}
+                className="grid grid-cols-3 gap-4 pt-6 border-t border-slate-100 max-w-md"
+              >
                 <div>
                   <h4 className="text-xl font-bold text-slate-900">4.9/5</h4>
-                  <p className="text-[11px] text-slate-500">Google Customer Rating</p>
+                  <p className="text-[11px] text-slate-500">Google & Clutch Rating</p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-slate-900">98%</h4>
-                  <p className="text-[11px] text-slate-500">Retention & Satisfaction</p>
+                  <h4 className="text-xl font-bold text-slate-900">98.7%</h4>
+                  <p className="text-[11px] text-slate-500">Client Retention Rate</p>
                 </div>
                 <div>
-                  <h4 className="text-xl font-bold text-slate-900">100%</h4>
-                  <p className="text-[11px] text-slate-500">ROI-focused delivery</p>
+                  <h4 className="text-xl font-bold text-slate-900">4.8x</h4>
+                  <p className="text-[11px] text-slate-500">Average Campaign ROI</p>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
             {/* Right Column Dashboard Illustration */}
-            <div className="lg:col-span-5 relative">
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ 
+                opacity: 1, 
+                scale: 1,
+                y: [0, -12, 0]
+              }}
+              transition={{
+                opacity: { duration: 0.8 },
+                scale: { duration: 0.8 },
+                y: {
+                  repeat: Infinity,
+                  duration: 6,
+                  ease: "easeInOut"
+                }
+              }}
+              className="lg:col-span-5 relative"
+            >
               <DashboardIllustration />
-            </div>
+            </motion.div>
 
           </div>
         </div>
       </section>
 
-      {/* SECTION 2 — TRUSTED BY */}
-      <section className="py-8 bg-slate-50 border-y border-slate-200/60 overflow-hidden">
+      {/* SECTION 2 — TRUSTED BY & CREDENTIALS */}
+      <section className="py-14 bg-slate-50 border-y border-slate-200/60 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-bold tracking-wider text-slate-400 uppercase mb-5">
-            TRUSTED BY VENTURES & GROWING STARTUPS WORLDWIDE
-          </p>
-          
-          {/* Logo Ticker Container */}
-          <div className="relative flex items-center justify-around flex-wrap gap-y-4 gap-x-8">
-            {clientLogos.map((client, idx) => (
-              <div 
-                key={idx} 
-                className="font-display font-black text-slate-400 hover:text-blue-600 text-sm sm:text-base tracking-widest transition-colors duration-300 select-none flex items-center gap-1.5"
-              >
-                <span>{client.logo}</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            {/* Left Column: Client Logos */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="space-y-2 text-left">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full border border-blue-100">
+                  ESTABLISHED ACCREDITATION
+                </span>
+                <h3 className="text-slate-900 font-display font-bold text-lg sm:text-xl">
+                  Trusted by Growth-Focused Brands & Ventures
+                </h3>
               </div>
-            ))}
+              
+              {/* Premium Grayscale Logo Cards Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                {clientLogos.map((client, idx) => (
+                  <motion.div 
+                    key={idx}
+                    whileHover={{ 
+                      scale: 1.02, 
+                      backgroundColor: "#ffffff",
+                      borderColor: "rgba(59, 130, 246, 0.3)",
+                      boxShadow: "0 10px 15px -3px rgba(59, 130, 246, 0.05)"
+                    }}
+                    transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                    className="bg-white/40 border border-slate-200/60 rounded-xl p-4 flex items-center justify-center transition-all select-none h-14"
+                  >
+                    <span className="font-display font-black text-slate-400 hover:text-blue-600 text-sm tracking-wider transition-colors duration-300 flex items-center gap-1.5">
+                      {client.logo}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Client Success Badges & Certifications */}
+            <div className="lg:col-span-5 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm space-y-5 text-left relative">
+              <div className="absolute -top-3 right-4 bg-orange-500 text-white text-[9px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+                OFFICIAL PARTNERS
+              </div>
+              
+              <h4 className="font-display font-bold text-slate-900 text-xs tracking-wide uppercase">
+                Agency Credentials & Badges
+              </h4>
+              
+              <div className="space-y-4">
+                {/* Badge 1 */}
+                <div className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                  <div className="w-10 h-10 rounded-lg bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0">
+                    <Award className="w-5 h-5 fill-blue-50" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">Google Premier Partner 2026</div>
+                    <div className="text-[11px] text-slate-500">Top 3% tier ranking representing certified search & display competence.</div>
+                  </div>
+                </div>
+
+                {/* Badge 2 */}
+                <div className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                  <div className="w-10 h-10 rounded-lg bg-sky-50 border border-sky-100 flex items-center justify-center text-sky-600 shrink-0">
+                    <ShieldCheck className="w-5 h-5 fill-sky-50" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">Meta Business Partner</div>
+                    <div className="text-[11px] text-slate-500">Certified professionals driving hyper-optimized paid media strategies.</div>
+                  </div>
+                </div>
+
+                {/* Badge 3 */}
+                <div className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+                  <div className="w-10 h-10 rounded-lg bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 shrink-0">
+                    <CheckCircle className="w-5 h-5 fill-emerald-50" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">98.7% Verified Client Satisfaction</div>
+                    <div className="text-[11px] text-slate-500">Independently audited retainer feedback score from 124+ active brands.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
@@ -242,17 +396,23 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
           {/* Core Services grid (8 items as explicitly requested) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {coreServices.map((service) => (
-              <a 
+              <motion.a 
                 key={service.id}
                 href={`#services/${service.id}`}
                 onClick={() => onNavigate(`#services/${service.id}`)}
-                className="bg-white p-6 rounded-2xl border border-slate-200/70 text-left hover:border-blue-500 shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group cursor-pointer"
+                variants={cardVariants}
+                initial="initial"
+                whileHover="hover"
+                className="bg-white p-6 rounded-2xl border text-left flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   {/* Icon Block */}
-                  <div className="w-12 h-12 rounded-xl bg-blue-50 group-hover:bg-blue-600/10 flex items-center justify-center mb-5 transition-colors">
+                  <motion.div 
+                    variants={iconContainerVariants}
+                    className="w-12 h-12 rounded-xl flex items-center justify-center mb-5"
+                  >
                     {getServiceIcon(service.id, "w-6 h-6")}
-                  </div>
+                  </motion.div>
                   
                   {/* Category */}
                   <span className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 block mb-1">
@@ -270,11 +430,13 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                   </p>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-xs font-bold text-blue-600 pt-5 mt-4 border-t border-slate-100 group-hover:gap-2.5 transition-all">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-blue-600 pt-5 mt-4 border-t border-slate-100 transition-all">
                   <span>Explore Service Details</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <motion.div variants={arrowVariants} className="flex items-center">
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </motion.div>
                 </div>
-              </a>
+              </motion.a>
             ))}
           </div>
 
@@ -527,76 +689,170 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
       </section>
 
       {/* SECTION 8 — TESTIMONIALS */}
-      <section className="py-20 bg-slate-50 border-y border-slate-200/60">
-        <div className="max-w-4xl mx-auto px-4 text-center">
+      <section className="py-24 bg-slate-50 border-y border-slate-200/60 relative overflow-hidden">
+        {/* Ambient subtle background glow to make it premium */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-blue-100/30 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="max-w-4xl mx-auto px-4 relative z-10">
           
-          <div className="space-y-4 mb-10">
-            <div className="inline-block bg-blue-50 text-blue-600 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-md">
-              Client Feedback
+          <div className="space-y-4 mb-14 text-center">
+            <div className="inline-flex items-center gap-1.5 bg-blue-50 text-blue-700 text-[11px] font-bold tracking-wider uppercase px-3 py-1 rounded-full border border-blue-100">
+              <Sparkles className="w-3.5 h-3.5 text-blue-600" />
+              <span>Client Success Stories</span>
             </div>
-            <h2 className="font-display font-extrabold text-3xl text-slate-900">
-              What Our Partners Say
+            <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+              Proven Impact From Industry Leaders
             </h2>
+            <p className="text-slate-500 text-sm max-w-xl mx-auto">
+              We measure our success by the growth of our partners. Here is what leading executives say about SureTech's ROI-driven strategy.
+            </p>
           </div>
 
-          {/* Interactive Testimonial Slider */}
-          <div className="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm relative overflow-hidden min-h-[250px] flex flex-col justify-between">
+          {/* Premium Interactive Testimonial Slider Container */}
+          <div className="relative bg-white p-6 sm:p-12 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100/50 min-h-[420px] sm:min-h-[380px] flex flex-col justify-between overflow-hidden">
             
-            <span className="text-7xl font-serif text-blue-100 absolute top-4 left-6 select-none leading-none">“</span>
-            
-            <div className="relative z-10">
-              <p className="text-slate-600 text-sm sm:text-base leading-relaxed italic mb-8">
-                {testimonials[activeTestimonial].quote}
-              </p>
+            {/* Elegant Quote marks */}
+            <div className="absolute top-6 right-8 text-blue-50 opacity-80 pointer-events-none select-none">
+              <Quote className="w-24 h-24 fill-current transform scale-x-[-1]" />
+            </div>
+
+            {/* Verification badge & Stars */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-6 mb-6 relative z-10">
+              <div className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-100/80 self-start">
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 fill-current" />
+                <span>Verified Business Success</span>
+              </div>
               
-              <div className="flex items-center justify-center gap-3">
-                <img 
-                  src={testimonials[activeTestimonial].image} 
-                  alt={testimonials[activeTestimonial].name}
-                  referrerPolicy="no-referrer"
-                  className="w-12 h-12 rounded-full object-cover border-2 border-blue-500"
-                />
-                <div className="text-left">
-                  <h4 className="font-display font-bold text-slate-900 text-sm">
-                    {testimonials[activeTestimonial].name}
-                  </h4>
-                  <p className="text-slate-400 text-xs">
-                    {testimonials[activeTestimonial].role} — <span className="font-semibold text-blue-600">{testimonials[activeTestimonial].company}</span>
-                  </p>
-                </div>
+              <div className="flex items-center gap-1">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                ))}
+                <span className="text-xs font-bold text-slate-500 ml-1.5">5.0 Rating</span>
               </div>
             </div>
 
-            {/* Slider Dots & Buttons */}
-            <div className="flex items-center justify-between mt-8 border-t border-slate-100 pt-5">
-              <div className="flex gap-1.5">
+            {/* Core slider section */}
+            <div className="relative flex-grow flex flex-col justify-center py-2 z-10">
+              <AnimatePresence initial={false} custom={direction} mode="wait">
+                <motion.div
+                  key={activeTestimonial}
+                  custom={direction}
+                  variants={{
+                    enter: (dir: number) => ({
+                      x: dir > 0 ? 120 : -120,
+                      opacity: 0,
+                      scale: 0.98
+                    }),
+                    center: {
+                      x: 0,
+                      opacity: 1,
+                      scale: 1
+                    },
+                    exit: (dir: number) => ({
+                      x: dir < 0 ? 120 : -120,
+                      opacity: 0,
+                      scale: 0.98
+                    })
+                  }}
+                  initial="enter"
+                  animate="center"
+                  exit="exit"
+                  transition={{
+                    x: { type: "spring", stiffness: 300, damping: 28 },
+                    opacity: { duration: 0.25 },
+                    scale: { duration: 0.25 }
+                  }}
+                  className="flex flex-col justify-between h-full space-y-6"
+                >
+                  <p className="text-slate-700 text-base sm:text-lg leading-relaxed font-sans font-normal italic text-left max-w-3xl">
+                    " {testimonials[activeTestimonial].quote} "
+                  </p>
+                  
+                  {/* User Profile Info */}
+                  <div className="flex items-center gap-4 pt-4">
+                    <div className="relative">
+                      <img 
+                        src={testimonials[activeTestimonial].image} 
+                        alt={testimonials[activeTestimonial].name}
+                        referrerPolicy="no-referrer"
+                        className="w-14 h-14 rounded-full object-cover border-2 border-blue-500 shadow-md"
+                      />
+                      <div className="absolute -bottom-1 -right-1 bg-blue-600 text-white rounded-full p-1 shadow-sm border border-white">
+                        <MessageSquare className="w-2.5 h-2.5 fill-current" />
+                      </div>
+                    </div>
+                    <div className="text-left">
+                      <h4 className="font-display font-extrabold text-slate-950 text-base">
+                        {testimonials[activeTestimonial].name}
+                      </h4>
+                      <p className="text-slate-500 text-xs sm:text-sm">
+                        {testimonials[activeTestimonial].role} — <span className="font-bold text-blue-600">{testimonials[activeTestimonial].company}</span>
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Custom Modern Slider Nav Controls */}
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between mt-8 pt-6 border-t border-slate-100 gap-4 relative z-10">
+              
+              {/* Pagination indicators */}
+              <div className="flex gap-2 items-center">
                 {testimonials.map((_, idx) => (
                   <button 
                     key={idx}
-                    onClick={() => setActiveTestimonial(idx)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all ${
-                      idx === activeTestimonial ? 'bg-blue-600 w-5' : 'bg-slate-300'
+                    onClick={() => {
+                      setDirection(idx > activeTestimonial ? 1 : -1);
+                      setActiveTestimonial(idx);
+                    }}
+                    aria-label={`Go to slide ${idx + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      idx === activeTestimonial 
+                        ? 'bg-blue-600 w-8 shadow-sm shadow-blue-600/20' 
+                        : 'bg-slate-200 hover:bg-slate-300 w-2'
                     }`}
                   />
                 ))}
               </div>
               
-              <div className="flex gap-2">
+              {/* Previous / Next buttons */}
+              <div className="flex items-center gap-2.5">
                 <button 
                   onClick={handlePrevTestimonial}
-                  className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors focus:outline-none"
+                  aria-label="Previous testimonial"
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 shadow-sm flex items-center justify-center transition-all hover:border-slate-300 active:scale-95 cursor-pointer"
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <ChevronLeft className="w-5 h-5" />
                 </button>
                 <button 
                   onClick={handleNextTestimonial}
-                  className="p-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 transition-colors focus:outline-none"
+                  aria-label="Next testimonial"
+                  className="w-10 h-10 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 hover:text-slate-900 shadow-sm flex items-center justify-center transition-all hover:border-slate-300 active:scale-95 cursor-pointer"
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-5 h-5" />
                 </button>
               </div>
             </div>
 
+          </div>
+
+          {/* Under-slider Trust elements */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-400 font-medium">
+            <span className="flex items-center gap-1">
+              <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+              100% Client Retention Rate
+            </span>
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="flex items-center gap-1">
+              <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+              Average ROI of 4.2x Managed Spend
+            </span>
+            <span className="hidden sm:inline text-slate-300">•</span>
+            <span className="flex items-center gap-1">
+              <CheckCircle className="w-4 h-4 text-emerald-500 shrink-0" />
+              Google & Meta Certified Team
+            </span>
           </div>
 
         </div>
@@ -609,42 +865,42 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             
-            {/* Stat 1 */}
+            {/* Stat 1: Clients */}
             <div className="space-y-2">
               <div className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight">
                 {stats.clients}+
               </div>
               <p className="text-sm font-semibold uppercase tracking-wider text-blue-100">
-                ACTIVE CORPORATE CLIENTS
+                ACTIVE ENTERPRISE BRANDS
               </p>
               <p className="text-xs text-blue-100/75 max-w-xs mx-auto">
-                Helping businesses in tech, real estate, manufacturing, and local services scale.
+                Powering market leaders across Fintech, Logistics, Healthcare, and E-commerce domains.
               </p>
             </div>
 
-            {/* Stat 2 */}
+            {/* Stat 2: Average ROAS */}
             <div className="space-y-2 border-y md:border-y-0 md:border-x border-blue-500/40 py-6 md:py-0">
               <div className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight">
-                {stats.campaigns}+
+                {((stats.campaigns / 100)).toFixed(1)}x
               </div>
               <p className="text-sm font-semibold uppercase tracking-wider text-blue-100">
-                CAMPAIGNS LAUNCHED
+                AVERAGE CAMPAIGN ROAS
               </p>
               <p className="text-xs text-blue-100/75 max-w-xs mx-auto">
-                Performance driven search engine optimizations and hyper targeted PPC ad flows.
+                Directly driven by automated high-quality search ads, negative keyword filters, and smart bidding.
               </p>
             </div>
 
-            {/* Stat 3 */}
+            {/* Stat 3: Client Retention (Satisfaction Percentage) */}
             <div className="space-y-2">
               <div className="text-4xl sm:text-5xl font-display font-extrabold tracking-tight">
-                {(stats.reach / 100).toFixed(1)}M+
+                {(stats.reach + 0.7).toFixed(1)}%
               </div>
               <p className="text-sm font-semibold uppercase tracking-wider text-blue-100">
-                TOTAL DIGITAL AUDIENCE REACH
+                CLIENT RETENTION RATE
               </p>
               <p className="text-xs text-blue-100/75 max-w-xs mx-auto">
-                Elevating overall click-through ratios and driving transactional site impressions.
+                Independently verified satisfaction ranking demonstrating high trust and long-term delivery.
               </p>
             </div>
 
@@ -653,37 +909,141 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
       </section>
 
       {/* SECTION 10 — CTA BANNER */}
-      <section className="py-20 bg-white relative">
-        <div className="max-w-5xl mx-auto px-4 text-center">
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4">
           
-          <div className="bg-slate-50 border border-slate-200/80 rounded-3xl p-10 sm:p-14 relative overflow-hidden shadow-sm">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-orange-100/40 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-32 h-32 bg-blue-100/30 rounded-full blur-3xl" />
+          <div className="bg-slate-900 rounded-3xl p-8 sm:p-16 relative overflow-hidden shadow-2xl border border-slate-800">
+            {/* Ambient Background Grid Pattern */}
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-20" />
             
-            <div className="relative z-10 space-y-6">
-              <h2 className="font-display font-extrabold text-3xl sm:text-4xl text-slate-900">
-                Ready To Grow Your Business?
-              </h2>
-              <p className="text-slate-600 text-sm sm:text-base max-w-lg mx-auto leading-relaxed">
-                Book a customized strategic audit with our core execution team. We will review your speed scores, keyword spaces, and competitors free of charge.
-              </p>
+            {/* Animated Glow Blobs */}
+            <motion.div 
+              animate={{ 
+                scale: [1, 1.2, 1],
+                opacity: [0.3, 0.45, 0.3],
+                x: [0, 20, 0],
+                y: [0, -20, 0]
+              }}
+              transition={{
+                duration: 8,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -top-12 -right-12 w-64 h-64 bg-blue-600/30 rounded-full blur-3xl pointer-events-none" 
+            />
+            <motion.div 
+              animate={{ 
+                scale: [1, 1.3, 1],
+                opacity: [0.2, 0.35, 0.2],
+                x: [0, -30, 0],
+                y: [0, 15, 0]
+              }}
+              transition={{
+                duration: 10,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="absolute -bottom-20 -left-12 w-80 h-80 bg-orange-500/20 rounded-full blur-3xl pointer-events-none" 
+            />
+
+            <div className="relative z-10 text-center space-y-8 max-w-3xl mx-auto">
+              {/* Trust Badge */}
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5 }}
+                className="inline-flex items-center gap-1.5 bg-blue-500/10 text-blue-400 text-xs font-semibold px-4 py-1.5 rounded-full border border-blue-500/20"
+              >
+                <Sparkles className="w-3.5 h-3.5 fill-blue-400/20 animate-pulse text-blue-400" />
+                <span>LIMITED SPOTS FOR THIS MONTH</span>
+              </motion.div>
               
-              <div className="pt-2 flex flex-wrap justify-center gap-4">
-                <a 
+              <div className="space-y-4">
+                <motion.h2 
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.1 }}
+                  className="font-display font-extrabold text-3xl sm:text-5xl text-white tracking-tight leading-tight"
+                >
+                  Ready To Scale Your Business Faster?
+                </motion.h2>
+                
+                <motion.p 
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: 0.2 }}
+                  className="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed"
+                >
+                  Get a free digital marketing consultation and discover how we can grow your brand online.
+                </motion.p>
+              </div>
+
+              {/* Conversion Benefits List */}
+              <motion.div 
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="flex flex-wrap items-center justify-center gap-y-3 gap-x-6 pt-2 text-xs sm:text-sm text-slate-400"
+              >
+                <span className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <span>30-Min Strategy Call Included</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <span>Comprehensive Growth Audit</span>
+                </span>
+                <span className="flex items-center gap-2">
+                  <CheckCircle className="w-4 h-4 text-emerald-400" />
+                  <span>No Obligation Or Credit Card Required</span>
+                </span>
+              </motion.div>
+              
+              {/* Premium Button Container */}
+              <motion.div 
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.4 }}
+                className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4"
+              >
+                <motion.a 
+                  id="cta-audit-btn"
                   href="#get-quote"
                   onClick={() => onNavigate('#get-quote')}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-bold px-7 py-3.5 rounded-xl shadow-lg shadow-orange-500/20 hover:shadow-orange-600/30 transition-all cursor-pointer"
+                  whileHover={{ 
+                    scale: 1.05, 
+                    y: -2, 
+                    boxShadow: "0 20px 25px -5px rgba(249, 115, 22, 0.4)" 
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  className="w-full sm:w-auto bg-orange-500 hover:bg-orange-600 text-white font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-orange-500/25 flex items-center justify-center gap-2.5 transition-colors cursor-pointer text-base"
                 >
-                  Book Free Consultation
-                </a>
-                <a 
+                  <span>Get Free Marketing Audit</span>
+                  <ArrowRight className="w-5 h-5" />
+                </motion.a>
+                
+                <motion.a 
+                  id="cta-contact-btn"
                   href="#contact"
                   onClick={() => onNavigate('#contact')}
-                  className="bg-white hover:bg-slate-50 text-slate-800 font-bold px-7 py-3.5 rounded-xl border border-slate-200 shadow-sm hover:border-slate-300 transition-all cursor-pointer"
+                  whileHover={{ 
+                    scale: 1.05, 
+                    y: -2,
+                    backgroundColor: "rgba(255, 255, 255, 0.08)"
+                  }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 15 }}
+                  className="w-full sm:w-auto bg-slate-800 hover:bg-slate-700/80 text-white font-bold px-8 py-4 rounded-xl border border-slate-700 shadow-sm flex items-center justify-center transition-colors cursor-pointer text-base"
                 >
                   Contact Our Team
-                </a>
-              </div>
+                </motion.a>
+              </motion.div>
             </div>
           </div>
 
